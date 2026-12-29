@@ -9,6 +9,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { SectionPlaceholderPage } from './pages/SectionPlaceholderPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { TrainingPage } from './pages/TrainingPage';
 
 export function App() {
   const { preference, resolvedTheme, setPreference, toggleTheme } = useTheme();
@@ -29,6 +30,7 @@ export function App() {
             <DashboardPage
               modules={modules}
               userId={userId}
+              userName={auth.profile?.name || null}
               authConfigured={auth.isConfigured}
             />
           }
@@ -69,7 +71,16 @@ export function App() {
             />
           }
         />
-        <Route path="/training" element={<SectionPlaceholderPage titleKey="nav.training" />} />
+        <Route
+          path="/training"
+          element={
+            <TrainingPage
+              userId={userId}
+              authConfigured={auth.isConfigured}
+              modules={modules}
+            />
+          }
+        />
         <Route path="/nutrition" element={<SectionPlaceholderPage titleKey="nav.nutrition" />} />
         <Route path="/progress" element={<SectionPlaceholderPage titleKey="nav.progress" />} />
         <Route path="/journey" element={<SectionPlaceholderPage titleKey="nav.journey" />} />
