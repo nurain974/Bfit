@@ -9,6 +9,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { ExpensesPage } from './pages/ExpensesPage';
 import { NutritionPage } from './pages/NutritionPage';
 import { OnboardingPage } from './pages/OnboardingPage';
+import { ProgressPage } from './pages/ProgressPage';
 import { SectionPlaceholderPage } from './pages/SectionPlaceholderPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { TrainingPage } from './pages/TrainingPage';
@@ -93,7 +94,10 @@ export function App() {
             />
           }
         />
-        <Route path="/progress" element={<SectionPlaceholderPage titleKey="nav.progress" />} />
+        <Route
+          path="/progress"
+          element={<ProgressPage userId={userId} authConfigured={auth.isConfigured} />}
+        />
         <Route path="/journey" element={<SectionPlaceholderPage titleKey="nav.journey" />} />
         <Route
           path="/expenses"

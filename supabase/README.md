@@ -5,6 +5,7 @@
 - `migrations/002_phase3_daily_logs.sql` — Creates `daily_logs` with validation checks, unique `(user_id, date)`, index, and strict RLS.
 - `migrations/003_phase4_training.sql` — Creates `training_plans` (default Upper/Lower 4-day split) and `workouts` with validation checks, indexes, and strict RLS.
 - `migrations/004_phase5_nutrition_expenses.sql` — Creates `nutrition_targets`, `meals` (with carbs & scanner barcode support), `monthly_budgets`, and `expenses` with strict RLS.
+- `migrations/005_phase6_photos.sql` — Creates `photos` table and private `progress-photos` Storage bucket (5 MB limit, folder-scoped RLS).
 - `tests/rls_isolation_test.sql` — Transaction-safe test proving one user cannot read or update another user's rows.
 - `functions/delete-account/index.ts` — Edge Function to safely delete the authenticated user and cascade-delete all their data.
 
