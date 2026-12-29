@@ -39,6 +39,10 @@ All translations in `src/i18n/en.json`, `src/i18n/hi.json`, and `src/i18n/kn.jso
 - [ ] `dashboard.greeting`, `dashboard.greetingDefault`, `dashboard.weeklyProgress`, `dashboard.daysLoggedWeek`, `dashboard.trainingMinutesWeek`, `dashboard.latestWeight`, `dashboard.latestSleep`, `dashboard.latestCalories`, `dashboard.latestProtein`, `dashboard.latestStudy`, `dashboard.latestTraining`
 - [ ] `training.*`, `days.*`, `splits.*`
 
+## New strings added in Phase 5 (draft — needs native review)
+
+- [ ] `nutrition.*`, `scanner.*`, `expenses.*`, `budgetCategories.*`
+
 ## Automated key check
 
 Run `npm run check:i18n` locally (also runs automatically in GitHub Actions on every push) to make sure all three files parse cleanly and contain the exact same keys.
