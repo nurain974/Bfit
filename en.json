@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "log": "Daily Log",
+    "training": "Training Plan",
+    "nutrition": "Nutrition",
+    "progress": "Progress",
+    "journey": "Journey",
+    "expenses": "Expenses",
+    "recap": "Monthly Recap",
+    "settings": "Settings"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "next": "Next",
+    "back": "Back",
+    "yes": "Yes",
+    "no": "No",
+    "optional": "Optional",
+    "required": "Required",
+    "loading": "Loading...",
+    "error": "Something went wrong. Please try again.",
+    "retry": "Try again",
+    "today": "Today"
+  },
+  "auth": {
+    "login": "Log in",
+    "signup": "Sign up",
+    "email": "Email",
+    "phone": "Phone number",
+    "sendOtp": "Send OTP",
+    "enterOtp": "Enter OTP",
+    "resendOtp": "Resend OTP",
+    "logout": "Log out",
+    "deleteAccount": "Delete my account and all my data"
+  },
+  "onboarding": {
+    "chooseLanguage": "Choose your language",
+    "name": "Name",
+    "dob": "Date of birth",
+    "height": "Height (cm)",
+    "weight": "Weight (kg)",
+    "goalWeight": "Goal weight (kg)",
+    "studentQuestion": "Are you a student?",
+    "parentConsentTitle": "Parent or guardian consent needed",
+    "parentConsentBody": "You are under 18, so your parent or guardian must give consent and set up the subscription payment."
+  },
+  "dailyLog": {
+    "title": "Today's log",
+    "date": "Date",
+    "weight": "Morning weight (kg)",
+    "sleep": "Sleep (hours)",
+    "energy": "Energy",
+    "soreness": "Muscle soreness",
+    "mood": "Mood",
+    "trained": "Did you train today?",
+    "trainedYes": "Yes, I trained",
+    "trainedRest": "Planned rest day",
+    "trainedMissed": "Missed a session",
+    "effort": "Effort (1-10)",
+    "painNotes": "Any pain, injury, headache or dizziness?",
+    "followedPlan": "Did you follow the meal plan?",
+    "protein": "Protein today",
+    "water": "Water today",
+    "calories": "Calories eaten",
+    "foodSpend": "Food spend today (Rs.)",
+    "studyHours": "Study hours",
+    "jobHours": "Job hours",
+    "win": "One win today",
+    "fixTomorrow": "One thing to fix tomorrow",
+    "saved": "Saved."
+  },
+  "sessions": {
+    "run": "Run",
+    "boxing": "Boxing",
+    "wrestling": "Wrestling",
+    "muayThai": "Muay Thai",
+    "bjj": "BJJ",
+    "strength": "Strength training",
+    "other": "Other"
+  },
+  "dashboard": {
+    "streak": "{{count}}-day logging streak",
+    "logToday": "Log today",
+    "todaysPlan": "Today's plan"
+  },
+  "recap": {
+    "title": "Monthly Recap",
+    "ready": "Your monthly recap is ready",
+    "generateNow": "Generate recap now"
+  },
+  "billing": {
+    "title": "Billing",
+    "trial": "First 30 days free",
+    "standard": "Standard: Rs. 199 per month + GST",
+    "student": "Student (under 20): Rs. 99 per month + GST",
+    "cancelAnytime": "Cancel any time",
+    "setupMandate": "Set up UPI mandate",
+    "nextCharge": "Next charge",
+    "trialEnding": "Your free trial ends in {{days}} days."
+  },
+  "notifications": {
+    "daily": "Time to log your day. It takes only 2 minutes.",
+    "recap": "Your monthly recap is ready. See how much you progressed this month!",
+    "content": "Add this month's content numbers."
+  },
+  "safety": {
+    "headInjury": "If you get a headache, dizziness, vomiting or blurred vision after a hit to the head, stop training and see a doctor immediately.",
+    "notDoctor": "This app is only a tracker. It does not replace advice from a doctor or coach."
+  }
+}
