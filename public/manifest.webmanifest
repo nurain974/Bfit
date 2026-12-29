@@ -1,0 +1,10 @@
+{
+  "name": "Bfit - MMA Journey Tracker",
+  "short_name": "Bfit",
+  "description": "Track your daily MMA, fitness, nutrition, and progress journey.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#e11d48",
+  "icons": []
+}

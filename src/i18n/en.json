@@ -8,7 +8,8 @@
     "journey": "Journey",
     "expenses": "Expenses",
     "recap": "Monthly Recap",
-    "settings": "Settings"
+    "settings": "Settings",
+    "more": "More"
   },
   "common": {
     "save": "Save",
@@ -110,5 +111,25 @@
   "safety": {
     "headInjury": "If you get a headache, dizziness, vomiting or blurred vision after a hit to the head, stop training and see a doctor immediately.",
     "notDoctor": "This app is only a tracker. It does not replace advice from a doctor or coach."
+  },
+  "app": {
+    "name": "Bfit",
+    "subtitle": "MMA Journey Tracker"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "toggle": "Switch theme"
+  },
+  "phase1": {
+    "badge": "Phase 1 foundation",
+    "comingSoon": "This screen will be built in an upcoming phase. Navigation, theme, and language switching are ready.",
+    "languageLabel": "Language",
+    "themeLabel": "Appearance",
+    "quickPreview": "Phase 1 preview",
+    "dashboardWelcome": "Your responsive app shell is ready on mobile and desktop.",
+    "nextPhase": "Next up: Phase 2 adds Supabase login (email & phone OTP) and user profiles."
   }
 }
