@@ -4,6 +4,7 @@ import { useAuth } from './hooks/useAuth';
 import { useModules } from './hooks/useModules';
 import { useTheme } from './hooks/useTheme';
 import { AuthPage } from './pages/AuthPage';
+import { DailyLogPage } from './pages/DailyLogPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { SectionPlaceholderPage } from './pages/SectionPlaceholderPage';
@@ -13,6 +14,7 @@ export function App() {
   const { preference, resolvedTheme, setPreference, toggleTheme } = useTheme();
   const { modules, toggleModule } = useModules();
   const auth = useAuth();
+  const userId = auth.user?.id ?? null;
 
   return (
     <Layout
@@ -21,7 +23,16 @@ export function App() {
       onToggleTheme={toggleTheme}
     >
       <Routes>
-        <Route path="/" element={<DashboardPage modules={modules} />} />
+        <Route
+          path="/"
+          element={
+            <DashboardPage
+              modules={modules}
+              userId={userId}
+              authConfigured={auth.isConfigured}
+            />
+          }
+        />
         <Route
           path="/auth"
           element={
@@ -48,7 +59,16 @@ export function App() {
             />
           }
         />
-        <Route path="/log" element={<SectionPlaceholderPage titleKey="nav.log" />} />
+        <Route
+          path="/log"
+          element={
+            <DailyLogPage
+              userId={userId}
+              authConfigured={auth.isConfigured}
+              modules={modules}
+            />
+          }
+        />
         <Route path="/training" element={<SectionPlaceholderPage titleKey="nav.training" />} />
         <Route path="/nutrition" element={<SectionPlaceholderPage titleKey="nav.nutrition" />} />
         <Route path="/progress" element={<SectionPlaceholderPage titleKey="nav.progress" />} />

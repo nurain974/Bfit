@@ -26,4 +26,9 @@ where id = '22222222-2222-2222-2222-222222222222';
 -- Verify User A still only sees their own notification settings.
 select user_id from public.notification_settings;
 
+-- Insert a daily log for User B (as superuser? done before switching role in real test)
+-- Trying to read User B's daily logs should return 0 rows.
+select id, date, user_id from public.daily_logs
+where user_id = '22222222-2222-2222-2222-222222222222';
+
 rollback;

@@ -29,6 +29,11 @@ All translations in `src/i18n/en.json`, `src/i18n/hi.json`, and `src/i18n/kn.jso
 - [ ] `onboarding.title`, `onboarding.parentContactLabel`, `onboarding.guardianConfirm`, `onboarding.minorNote`, `onboarding.goalLabel`, `onboarding.levelLabel`, `onboarding.reminderLabel`, `onboarding.timezoneLabel`, `onboarding.privacyConsent`, `onboarding.completeButton`, `onboarding.saved`
 - [ ] `goals.*`, `levels.*`, `account.*`
 
+## New strings added in Phase 3 (draft — needs native review)
+
+- [ ] `dailyLog.sessionsLabel`, `dailyLog.minutes`, `dailyLog.notSelected`, `dailyLog.historyTitle`, `dailyLog.noHistory`, `dailyLog.deleteConfirm`, `dailyLog.signInPrompt`, `dailyLog.validationError`
+- [ ] `proteinRanges.*`, `waterRanges.*`
+
 ## Automated key check
 
 Run `npm run check:i18n` locally (also runs automatically in GitHub Actions on every push) to make sure all three files parse cleanly and contain the exact same keys.

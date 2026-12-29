@@ -104,6 +104,8 @@
     "trainedYes": "Yes, I trained",
     "trainedRest": "Planned rest day",
     "trainedMissed": "Missed a session",
+    "sessionsLabel": "Workout focus / sessions",
+    "minutes": "Training minutes",
     "effort": "Effort (1-10)",
     "painNotes": "Any pain, injury, headache or dizziness?",
     "followedPlan": "Did you follow the meal plan?",
@@ -115,7 +117,25 @@
     "jobHours": "Job hours",
     "win": "One win today",
     "fixTomorrow": "One thing to fix tomorrow",
-    "saved": "Saved."
+    "saved": "Saved.",
+    "notSelected": "Not set",
+    "historyTitle": "Recent logs",
+    "noHistory": "No entries saved yet. Log your first day above.",
+    "deleteConfirm": "Delete the log for {{date}}?",
+    "signInPrompt": "Sign in to save your private daily logs securely across devices.",
+    "validationError": "Please check your numbers are in a valid range."
+  },
+  "proteinRanges": {
+    "low": "Low (< 50 g)",
+    "medium": "Medium (50–90 g)",
+    "high": "High (90–130 g)",
+    "target_hit": "Hit my target"
+  },
+  "waterRanges": {
+    "under_1l": "Under 1 L",
+    "1_to_2l": "1–2 L",
+    "2_to_3l": "2–3 L",
+    "over_3l": "Over 3 L"
   },
   "sessions": {
     "chest": "Chest",

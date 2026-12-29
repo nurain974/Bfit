@@ -1,14 +1,34 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, CalendarCheck, Flame } from 'lucide-react';
 import type { EnabledModules } from '../hooks/useModules';
+import {
+  computeLoggingStreak,
+  fetchDailyLogs,
+  type DailyLogEntry,
+} from '../services/dailyLogs';
 
 interface DashboardPageProps {
   modules: EnabledModules;
+  userId: string | null;
+  authConfigured: boolean;
 }
 
-export function DashboardPage({ modules }: DashboardPageProps) {
+export function DashboardPage({ modules, userId, authConfigured }: DashboardPageProps) {
   const { t, i18n } = useTranslation();
+  const [logs, setLogs] = useState<DailyLogEntry[]>([]);
+
+  useEffect(() => {
+    if (!userId || !authConfigured) {
+      setLogs([]);
+      return;
+    }
+    void fetchDailyLogs(60).then(({ data }) => setLogs(data));
+  }, [userId, authConfigured]);
+
+  const streak = computeLoggingStreak(logs);
+  const latest = logs[0] ?? null;
 
   // Format today's date using the Intl API so it matches the active language.
   const locale = i18n.language === 'hi' ? 'hi-IN' : i18n.language === 'kn' ? 'kn-IN' : 'en-IN';
@@ -31,7 +51,7 @@ export function DashboardPage({ modules }: DashboardPageProps) {
     <section className="page">
       <div className="page-header">
         <div>
-          <span className="pill">{t('phase1.badge')}</span>
+          <span className="pill">{t('app.subtitle')}</span>
           <h1 className="page-title">{t('nav.dashboard')}</h1>
           <p className="muted">{todayLabel}</p>
         </div>
@@ -46,8 +66,12 @@ export function DashboardPage({ modules }: DashboardPageProps) {
           <div className="card-icon">
             <Flame size={20} aria-hidden="true" />
           </div>
-          <h2 className="card-title">{t('dashboard.streak', { count: 0 })}</h2>
-          <p className="muted">{t('phase1.dashboardWelcome')}</p>
+          <h2 className="card-title">{t('dashboard.streak', { count: streak })}</h2>
+          <p className="muted">
+            {latest && latest.weight_kg !== null
+              ? `${t('dailyLog.weight')}: ${latest.weight_kg} kg`
+              : t('phase1.dashboardWelcome')}
+          </p>
         </article>
 
         <article className="card">
@@ -65,10 +89,16 @@ export function DashboardPage({ modules }: DashboardPageProps) {
         </article>
       </div>
 
-      <article className="card card--info">
-        <h2 className="card-title">{t('phase1.quickPreview')}</h2>
-        <p>{t('phase1.nextPhase')}</p>
-      </article>
+      {!userId && (
+        <article className="card card--info form-stack">
+          <p>{authConfigured ? t('account.signedOut') : t('auth.setupNeededBody')}</p>
+          <div>
+            <Link to="/auth" className="button button--primary">
+              {t('auth.login')} / {t('auth.signup')}
+            </Link>
+          </div>
+        </article>
+      )}
 
       <article className="card card--warning" role="alert">
         <AlertTriangle size={20} aria-hidden="true" className="warning-icon" />

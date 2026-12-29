@@ -2,6 +2,7 @@
 
 ## Contents
 - `migrations/001_phase2_profiles_and_auth.sql` — Creates `profiles`, `parental_consents`, and `notification_settings` with strict Row Level Security (RLS), minor safety trigger, and auto-profile creation on sign-up.
+- `migrations/002_phase3_daily_logs.sql` — Creates `daily_logs` with validation checks, unique `(user_id, date)`, index, and strict RLS.
 - `tests/rls_isolation_test.sql` — Transaction-safe test proving one user cannot read or update another user's rows.
 - `functions/delete-account/index.ts` — Edge Function to safely delete the authenticated user and cascade-delete all their data.
 
