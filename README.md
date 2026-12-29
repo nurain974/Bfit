@@ -1,9 +1,9 @@
-# MMA Journey Tracker - App Build Guide
+# Fitness Journey Tracker - App Build Guide
 
-A responsive, installable web app (PWA) where **anyone** can record their daily routine and journey in fitness, MMA or other combat sports. It supports English, Hindi and Kannada, sends push notifications, and runs on a subscription: **first month free, then Rs. 199 per month (Rs. 99 per month for students under 20)**.
+A responsive, installable web app (PWA) for **everyday gym-goers**, men and women, beginners to advanced, to record their daily routine and fitness journey: workouts, body weight, food, sleep and progress photos. It supports English, Hindi and Kannada, sends push notifications, and runs on a subscription: **first month free, then Rs. 199 per month (Rs. 99 per month for students under 20)**. Combat sports, content creation and injury tracking are optional modules that people switch on only if they want them.
 
 **Creator:** Nurain, 22, Bengaluru (HSR Layout), CSE B.Tech first year
-**First user:** Nurain, training for MMA and creating content on YouTube and Instagram.
+**First user:** Nurain (MMA and gym training, creates content). He is one example user, not the target audience.
 
 ---
 
@@ -23,6 +23,7 @@ A responsive, installable web app (PWA) where **anyone** can record their daily 
 |---|---|
 | Platform | Responsive web app, installable on phone (PWA) |
 | Tech level | Comfortable with React |
+| Audience | Normal gym-goers of any level, men and women. MMA is only an optional module |
 | Users | Everyone, with accounts and private data per user |
 | Login | Email or phone OTP |
 | Languages | English, Hindi and Kannada, switchable any time. Draft translations are in the `i18n` folder and were reviewed by Claude; see `TRANSLATION_REVIEW.md`. Have a native speaker check the high-risk strings |
@@ -42,8 +43,9 @@ A responsive, installable web app (PWA) where **anyone** can record their daily 
 
 ```text
 You are a senior full-stack developer and a patient teacher. Build a responsive,
-multi-user, subscription web app called "MMA Journey Tracker" for people who train in
-MMA or other fitness and combat sports and who may also create content. The creator
+multi-user, subscription web app called "Fitness Journey Tracker" for everyday gym-goers,
+men and women of any level (the name can be changed). Some users also train combat sports or create content,
+so those features are optional modules. The creator
 is a first-year CSE student comfortable with React, so add short comments that explain
 the important parts.
 
@@ -86,7 +88,8 @@ the important parts.
 3. Name, date of birth, height, weight, goal weight. Ask "Are you a student?".
 4. Age rule: users under 18 are allowed only with verifiable parental consent (see
    Minors below). Show the parental consent screen from the i18n files.
-5. Sports and goals (MMA, boxing, wrestling, general fitness).
+5. Goals (fat loss, muscle gain, get stronger, general fitness, endurance) and experience
+   level (beginner, intermediate, advanced). Offer a workout split template.
 6. Optional modules to enable (see below).
 7. Daily reminder time (default 9:35 PM) and time zone.
 8. Ask for notification permission with a clear reason.
@@ -121,15 +124,19 @@ the important parts.
    sleep, calories, protein, study hours, training minutes, weekly progress bars, and a
    "Log today" button.
 2. Daily Log (fill in under 2 minutes): date, morning weight (kg), sleep hours, energy /
-   soreness / mood (1-5), trained (Yes / Planned rest / Missed), sessions (Run, Boxing,
-   Wrestling, Muay Thai, BJJ, Strength, Other), minutes, effort 1-10, pain / headache /
+   soreness / mood (1-5), trained (Yes / Planned rest / Missed), sessions (Chest, Back, Legs,
+   Shoulders, Arms, Core, Cardio, Run, Yoga, Sport, Other; Boxing, Wrestling, Muay Thai
+   and BJJ appear only if the Combat sports module is on), minutes, effort 1-10, pain / headache /
    dizziness notes, followed meal plan, protein range, water range, calories eaten, food
    spend (Rs.), study hours, job hours, one win, one thing to fix tomorrow. Validate every
    number and allow editing or deleting past entries.
-3. Training Plan: editable weekly schedule with phases (example Phase 1 boxing and
-   wrestling plus gym; Phase 2 adds Muay Thai and BJJ; Phase 3 adds MMA classes). A
-   workout logger (exercise, sets, reps, weight) that shows the previous session's
-   numbers for progressive overload.
+3. Training Plan: pick a template (Push / Pull / Legs, Upper / Lower, Chest + Triceps /
+   Back + Biceps / Legs / Shoulders + Core, Full body, or custom) and edit the weekly
+   schedule. Exercise library (name, muscle group). Workout logger (exercise, sets, reps,
+   weight) that shows the previous session's numbers for progressive overload, a rest
+   timer, personal records, and a reminder to take a lighter week every 6-8 weeks.
+   Phases (for example Phase 1 / 2 / 3) are optional, and combat classes appear only if the
+   Combat sports module is on.
 4. Nutrition: editable calorie and protein targets, quick meal log with common Indian
    foods and costs, calories burned (estimate) versus eaten.
 5. Progress: charts for weight trend, weekly training minutes, sleep, study, calories in
@@ -149,6 +156,8 @@ the important parts.
   published, best post and why, what worked, what to improve, and links. The user can
   also keep a simple idea / shot / editing / posted board and a free-text journal about
   their creator journey. Everything is manual and optional.
+(Switches: sparring log, weight-cut planner and fight record belong to one "Combat sports"
+  switch. Injury log and Content Journey are separate switches.)
 - Sparring log: date, partner or gym, rounds, type, what went well, what to fix, rating.
 - Injury log: body part, date, severity 1-5, cause, recovery notes, doctor visit, status,
   with a gentle warning to see a doctor for head impacts, dizziness, vomiting or vision
@@ -225,7 +234,8 @@ the important parts.
   3. No behavioural tracking, no ads, no public profiles, no leaderboards for minors.
   4. Disable the weight-cut planner and any calorie-deficit or fat-loss targets for
      minors. Show growth-friendly, general guidance only.
-  5. Show the head-injury and "not a doctor" safety notes prominently.
+  5. Show the safety notes (chest pain or fainting, head injury for combat users, and
+     "not a doctor") prominently.
   6. Let the parent view, export and delete the child's data.
   7. Check India's current data protection rules and timelines with a lawyer.
 

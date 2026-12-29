@@ -1,7 +1,7 @@
 {
-  "name": "Bfit - MMA Journey Tracker",
+  "name": "Bfit - Fitness Journey Tracker",
   "short_name": "Bfit",
-  "description": "Track your daily MMA, fitness, nutrition, and progress journey.",
+  "description": "Track your daily workouts, body weight, food, sleep, and fitness journey.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",

@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, CalendarCheck, Flame } from 'lucide-react';
+import type { EnabledModules } from '../hooks/useModules';
 
-export function DashboardPage() {
+interface DashboardPageProps {
+  modules: EnabledModules;
+}
+
+export function DashboardPage({ modules }: DashboardPageProps) {
   const { t, i18n } = useTranslation();
 
   // Format today's date using the Intl API so it matches the active language.
@@ -13,6 +18,14 @@ export function DashboardPage() {
     month: 'long',
     year: 'numeric',
   }).format(new Date());
+
+  // Everyday gym sessions shown by default; combat sessions only when enabled.
+  const plannedSessions = [
+    t('sessions.strength'),
+    t('sessions.cardio'),
+    t('sessions.core'),
+    ...(modules.combatSports ? [t('sessions.boxing'), t('sessions.wrestling')] : []),
+  ];
 
   return (
     <section className="page">
@@ -39,9 +52,7 @@ export function DashboardPage() {
 
         <article className="card">
           <h2 className="card-title">{t('dashboard.todaysPlan')}</h2>
-          <p className="muted">
-            {t('sessions.boxing')} • {t('sessions.wrestling')} • {t('sessions.strength')}
-          </p>
+          <p className="muted">{plannedSessions.join(' • ')}</p>
         </article>
 
         <article className="card">
@@ -61,7 +72,10 @@ export function DashboardPage() {
 
       <article className="card card--warning" role="alert">
         <AlertTriangle size={20} aria-hidden="true" className="warning-icon" />
-        <p>{t('safety.headInjury')}</p>
+        <div className="warning-stack">
+          <p>{t('safety.general')}</p>
+          {modules.combatSports && <p>{t('safety.headInjury')}</p>}
+        </div>
       </article>
     </section>
   );

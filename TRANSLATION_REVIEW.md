@@ -4,7 +4,8 @@ All translations in `src/i18n/en.json`, `src/i18n/hi.json`, and `src/i18n/kn.jso
 
 ## High-risk strings to verify with native speakers (before launch)
 
-- [ ] `safety.headInjury` (medical / head-impact warning)
+- [ ] `safety.general` (medical / general workout warning — shown to all users)
+- [ ] `safety.headInjury` (medical / head-impact warning — shown when Combat sports module is on)
 - [ ] `safety.notDoctor` (medical disclaimer)
 - [ ] `onboarding.parentConsentTitle` (minor consent)
 - [ ] `onboarding.parentConsentBody` (minor consent & guardian payment)
@@ -18,6 +19,8 @@ All translations in `src/i18n/en.json`, `src/i18n/hi.json`, and `src/i18n/kn.jso
 - [ ] `nav.more`
 - [ ] `app.name`, `app.subtitle`
 - [ ] `theme.label`, `theme.light`, `theme.dark`, `theme.system`, `theme.toggle`
+- [ ] `sessions.chest`, `sessions.back`, `sessions.legs`, `sessions.shoulders`, `sessions.arms`, `sessions.core`, `sessions.cardio`, `sessions.yoga`, `sessions.sport`
+- [ ] `modules.title`, `modules.description`, `modules.combatSports`, `modules.combatSportsDesc`, `modules.injuryLog`, `modules.injuryLogDesc`, `modules.contentJourney`, `modules.contentJourneyDesc`
 - [ ] `phase1.badge`, `phase1.comingSoon`, `phase1.languageLabel`, `phase1.themeLabel`, `phase1.quickPreview`, `phase1.dashboardWelcome`, `phase1.nextPhase`
 
 ## Automated key check

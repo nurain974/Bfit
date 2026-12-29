@@ -75,12 +75,21 @@
     "saved": "Saved."
   },
   "sessions": {
+    "chest": "Chest",
+    "back": "Back",
+    "legs": "Legs",
+    "shoulders": "Shoulders",
+    "arms": "Arms",
+    "core": "Core",
+    "cardio": "Cardio",
     "run": "Run",
+    "yoga": "Yoga",
+    "sport": "Sport",
+    "strength": "Strength training",
     "boxing": "Boxing",
     "wrestling": "Wrestling",
     "muayThai": "Muay Thai",
     "bjj": "BJJ",
-    "strength": "Strength training",
     "other": "Other"
   },
   "dashboard": {
@@ -109,12 +118,23 @@
     "content": "Add this month's content numbers."
   },
   "safety": {
+    "general": "If you feel chest pain, faintness, severe dizziness or shortness of breath while exercising, stop immediately and see a doctor.",
     "headInjury": "If you get a headache, dizziness, vomiting or blurred vision after a hit to the head, stop training and see a doctor immediately.",
     "notDoctor": "This app is only a tracker. It does not replace advice from a doctor or coach."
   },
   "app": {
     "name": "Bfit",
-    "subtitle": "MMA Journey Tracker"
+    "subtitle": "Fitness Journey Tracker"
+  },
+  "modules": {
+    "title": "Optional modules",
+    "description": "Off by default. Turn on only the extra tools you need.",
+    "combatSports": "Combat sports",
+    "combatSportsDesc": "Adds Boxing, Wrestling, Muay Thai and BJJ sessions, sparring log, weight-cut planner (18+), fight record and head-injury safety note.",
+    "injuryLog": "Injury log",
+    "injuryLogDesc": "Track injuries, severity, recovery notes and doctor visits.",
+    "contentJourney": "Content Journey",
+    "contentJourneyDesc": "Manually record monthly YouTube, Instagram or other creator stats and post ideas."
   },
   "theme": {
     "label": "Theme",

@@ -2,7 +2,7 @@
   "name": "bfit",
   "private": true,
   "version": "0.1.0",
-  "description": "Bfit - MMA & Fitness Journey Tracker (PWA)",
+  "description": "Bfit - Fitness Journey Tracker (PWA)",
   "type": "module",
   "scripts": {
     "dev": "vite",
