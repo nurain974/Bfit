@@ -31,14 +31,28 @@
     "login": "Log in",
     "signup": "Sign up",
     "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "resetSent": "Password reset link sent. Check your email.",
+    "signupCheckEmail": "Account created. Check your email to verify your account, then continue onboarding.",
     "phone": "Phone number",
+    "phoneHint": "Include country code, e.g. +919876543210",
     "sendOtp": "Send OTP",
     "enterOtp": "Enter OTP",
+    "verifyOtp": "Verify OTP",
     "resendOtp": "Resend OTP",
+    "otpSent": "OTP sent. Please check your messages.",
+    "otpCooldown": "Resend in {{seconds}}s",
+    "emailTab": "Email",
+    "phoneTab": "Phone OTP",
     "logout": "Log out",
-    "deleteAccount": "Delete my account and all my data"
+    "deleteAccount": "Delete my account and all my data",
+    "deleteConfirm": "Are you sure? This permanently deletes your account and all your data.",
+    "setupNeededTitle": "Supabase not connected yet",
+    "setupNeededBody": "Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env.local file (or Vercel Environment Variables) to turn on live accounts."
   },
   "onboarding": {
+    "title": "Set up your profile",
     "chooseLanguage": "Choose your language",
     "name": "Name",
     "dob": "Date of birth",
@@ -47,7 +61,36 @@
     "goalWeight": "Goal weight (kg)",
     "studentQuestion": "Are you a student?",
     "parentConsentTitle": "Parent or guardian consent needed",
-    "parentConsentBody": "You are under 18, so your parent or guardian must give consent and set up the subscription payment."
+    "parentConsentBody": "You are under 18, so your parent or guardian must give consent and set up the subscription payment.",
+    "parentContactLabel": "Parent or guardian email or phone",
+    "guardianConfirm": "I confirm I am an adult and the parent/guardian, and I consent to this account.",
+    "minorNote": "For users under 18, fat-loss targets and weight-cut features stay disabled. Only growth-friendly fitness tracking is shown.",
+    "goalLabel": "Main fitness goal",
+    "levelLabel": "Experience level",
+    "reminderLabel": "Daily reminder time",
+    "timezoneLabel": "Time zone",
+    "privacyConsent": "I agree to the Privacy Policy, Terms, and subscription terms (first 30 days free).",
+    "completeButton": "Finish setup",
+    "saved": "Profile saved."
+  },
+  "goals": {
+    "fat_loss": "Fat loss",
+    "muscle_gain": "Muscle gain",
+    "get_stronger": "Get stronger",
+    "general_fitness": "General fitness",
+    "endurance": "Endurance"
+  },
+  "levels": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "account": {
+    "title": "Account",
+    "signedOut": "Sign in to save your fitness journey across devices.",
+    "signedInAs": "Signed in as",
+    "finishOnboarding": "Complete profile setup",
+    "minorBadge": "Minor account (safety mode on)"
   },
   "dailyLog": {
     "title": "Today's log",

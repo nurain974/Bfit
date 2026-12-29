@@ -1,14 +1,18 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { useAuth } from './hooks/useAuth';
 import { useModules } from './hooks/useModules';
 import { useTheme } from './hooks/useTheme';
+import { AuthPage } from './pages/AuthPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { OnboardingPage } from './pages/OnboardingPage';
 import { SectionPlaceholderPage } from './pages/SectionPlaceholderPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 export function App() {
   const { preference, resolvedTheme, setPreference, toggleTheme } = useTheme();
   const { modules, toggleModule } = useModules();
+  const auth = useAuth();
 
   return (
     <Layout
@@ -18,6 +22,32 @@ export function App() {
     >
       <Routes>
         <Route path="/" element={<DashboardPage modules={modules} />} />
+        <Route
+          path="/auth"
+          element={
+            <AuthPage
+              isConfigured={auth.isConfigured}
+              isAuthenticated={Boolean(auth.user)}
+              onSignInEmail={auth.signInWithEmail}
+              onSignUpEmail={auth.signUpWithEmail}
+              onResetPassword={auth.resetPassword}
+              onSendPhoneOtp={auth.sendPhoneOtp}
+              onVerifyPhoneOtp={auth.verifyPhoneOtp}
+            />
+          }
+        />
+        <Route
+          path="/onboarding"
+          element={
+            <OnboardingPage
+              isConfigured={auth.isConfigured}
+              isAuthenticated={Boolean(auth.user)}
+              modules={modules}
+              onToggleModule={toggleModule}
+              onSaveOnboarding={auth.saveOnboarding}
+            />
+          }
+        />
         <Route path="/log" element={<SectionPlaceholderPage titleKey="nav.log" />} />
         <Route path="/training" element={<SectionPlaceholderPage titleKey="nav.training" />} />
         <Route path="/nutrition" element={<SectionPlaceholderPage titleKey="nav.nutrition" />} />
@@ -33,6 +63,11 @@ export function App() {
               onChangeTheme={setPreference}
               modules={modules}
               onToggleModule={toggleModule}
+              authConfigured={auth.isConfigured}
+              userEmail={auth.user?.email ?? auth.user?.phone ?? null}
+              profile={auth.profile}
+              onSignOut={auth.signOut}
+              onDeleteAccount={auth.deleteAccount}
             />
           }
         />

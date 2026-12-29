@@ -244,6 +244,117 @@ select {
   background: var(--accent-strong);
 }
 
+.button--secondary {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.button--secondary:hover {
+  border-color: var(--accent);
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--accent-strong);
+}
+
+:root[data-theme='dark'] .button--ghost {
+  color: var(--accent);
+}
+
+.button--danger {
+  background: transparent;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Forms (Phase 2 Auth & Onboarding) */
+.page--narrow {
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.text-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font: inherit;
+  width: 100%;
+}
+
+.text-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.form-error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-success {
+  margin: 0;
+  color: #16a34a;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
 .segmented-control {
   display: flex;
   flex-wrap: wrap;

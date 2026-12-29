@@ -23,6 +23,12 @@ All translations in `src/i18n/en.json`, `src/i18n/hi.json`, and `src/i18n/kn.jso
 - [ ] `modules.title`, `modules.description`, `modules.combatSports`, `modules.combatSportsDesc`, `modules.injuryLog`, `modules.injuryLogDesc`, `modules.contentJourney`, `modules.contentJourneyDesc`
 - [ ] `phase1.badge`, `phase1.comingSoon`, `phase1.languageLabel`, `phase1.themeLabel`, `phase1.quickPreview`, `phase1.dashboardWelcome`, `phase1.nextPhase`
 
+## New strings added in Phase 2 (draft — needs native review)
+
+- [ ] `auth.password`, `auth.forgotPassword`, `auth.resetSent`, `auth.signupCheckEmail`, `auth.phoneHint`, `auth.verifyOtp`, `auth.otpSent`, `auth.otpCooldown`, `auth.emailTab`, `auth.phoneTab`, `auth.deleteConfirm`, `auth.setupNeededTitle`, `auth.setupNeededBody`
+- [ ] `onboarding.title`, `onboarding.parentContactLabel`, `onboarding.guardianConfirm`, `onboarding.minorNote`, `onboarding.goalLabel`, `onboarding.levelLabel`, `onboarding.reminderLabel`, `onboarding.timezoneLabel`, `onboarding.privacyConsent`, `onboarding.completeButton`, `onboarding.saved`
+- [ ] `goals.*`, `levels.*`, `account.*`
+
 ## Automated key check
 
 Run `npm run check:i18n` locally (also runs automatically in GitHub Actions on every push) to make sure all three files parse cleanly and contain the exact same keys.

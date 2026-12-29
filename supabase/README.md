@@ -1,1 +1,20 @@
-# Future Supabase SQL migrations, RLS policies, and Edge Functions (Phase 2+).
+# Supabase Backend (Phase 2+)
+
+## Contents
+- `migrations/001_phase2_profiles_and_auth.sql` — Creates `profiles`, `parental_consents`, and `notification_settings` with strict Row Level Security (RLS), minor safety trigger, and auto-profile creation on sign-up.
+- `tests/rls_isolation_test.sql` — Transaction-safe test proving one user cannot read or update another user's rows.
+- `functions/delete-account/index.ts` — Edge Function to safely delete the authenticated user and cascade-delete all their data.
+
+## Quick setup steps
+1. Create a free project at https://supabase.com.
+2. Open **SQL Editor**, paste `migrations/001_phase2_profiles_and_auth.sql`, and click **Run**.
+3. Open **Authentication → Providers**:
+   - **Email**: enabled by default (choose confirmation link or password login).
+   - **Phone**: configure an Indian DLT-registered SMS provider (e.g., MSG91 or Twilio) before turning on live SMS OTP. Enable rate limits so OTP abuse doesn't drain credits.
+4. Copy **Project URL** and **anon public key** from **Settings → API** into:
+   - local `.env.local` (copied from `.env.example`)
+   - Vercel → **Project Settings → Environment Variables**
+5. Deploy the account-deletion Edge Function (optional until launch):
+   ```bash
+   supabase functions deploy delete-account
+   ```
