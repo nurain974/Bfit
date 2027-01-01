@@ -47,6 +47,10 @@ All translations in `src/i18n/en.json`, `src/i18n/hi.json`, and `src/i18n/kn.jso
 
 - [ ] `progress.*`
 
+## New strings added in Phase 7 (draft — needs native review)
+
+- [ ] `journey.*`, `content.*`, `injury.*`, `combat.*`
+
 ## Automated key check
 
 Run `npm run check:i18n` locally (also runs automatically in GitHub Actions on every push) to make sure all three files parse cleanly and contain the exact same keys.

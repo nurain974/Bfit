@@ -7,6 +7,7 @@ import { AuthPage } from './pages/AuthPage';
 import { DailyLogPage } from './pages/DailyLogPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ExpensesPage } from './pages/ExpensesPage';
+import { JourneyPage } from './pages/JourneyPage';
 import { NutritionPage } from './pages/NutritionPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { ProgressPage } from './pages/ProgressPage';
@@ -98,7 +99,17 @@ export function App() {
           path="/progress"
           element={<ProgressPage userId={userId} authConfigured={auth.isConfigured} />}
         />
-        <Route path="/journey" element={<SectionPlaceholderPage titleKey="nav.journey" />} />
+        <Route
+          path="/journey"
+          element={
+            <JourneyPage
+              userId={userId}
+              authConfigured={auth.isConfigured}
+              isMinor={Boolean(auth.profile?.is_minor)}
+              modules={modules}
+            />
+          }
+        />
         <Route
           path="/expenses"
           element={<ExpensesPage userId={userId} authConfigured={auth.isConfigured} />}

@@ -315,6 +315,96 @@
     "afterLabel": "ನಂತರ",
     "sliderLabel": "ಹೋಲಿಸಲು ಸ್ಲೈಡರ್ ಎಳೆಯಿರಿ"
   },
+  "journey": {
+    "title": "ಪ್ರಯಾಣ",
+    "milestonesTitle": "ಮೈಲಿಗಲ್ಲುಗಳು ಮತ್ತು ರೋಡ್‌ಮ್ಯಾಪ್",
+    "milestonePlaceholder": "ಉದಾ. ಮೊದಲ 5 ಕಿ.ಮೀ ಓಟ, 100 ಕೆ.ಜಿ ಸ್ಕ್ವಾಟ್",
+    "addMilestone": "ಮೈಲಿಗಲ್ಲು ಸೇರಿಸಿ",
+    "journalTitle": "ಜರ್ನಲ್",
+    "journalTitleLabel": "ಶೀರ್ಷಿಕೆ",
+    "journalBodyLabel": "ಟಿಪ್ಪಣಿಗಳು",
+    "journalTagsLabel": "ಟ್ಯಾಗ್‌ಗಳು (ಕಾಮಾ ಮೂಲಕ ಪ್ರತ್ಯೇಕಿಸಿ)",
+    "addJournal": "ದಾಖಲೆ ಸೇರಿಸಿ",
+    "checkupsTitle": "ಆರೋಗ್ಯ ತಪಾಸಣೆ ದಾಖಲೆಗಳು",
+    "checkupTitleLabel": "ತಪಾಸಣೆ / ವೈದ್ಯರು",
+    "checkupCostLabel": "ವೆಚ್ಚ (₹)",
+    "addCheckup": "ತಪಾಸಣೆ ಸೇರಿಸಿ",
+    "empty": "ಇನ್ನೂ ಯಾವುದೇ ದಾಖಲೆಗಳಿಲ್ಲ."
+  },
+  "content": {
+    "title": "ಕಂಟೆಂಟ್ ಜರ್ನಿ (ಕೈಯಾರೆ)",
+    "subtitle": "ಯಾವುದೇ API ಸಂಪರ್ಕವಿಲ್ಲ — ನಿಮ್ಮ ಮಾಸಿಕ ಕ್ರಿಯೇಟರ್ ಅಂಕಿಅಂಶಗಳು ಮತ್ತು ಪೋಸ್ಟ್ ಐಡಿಯಾಗಳನ್ನು ನೀವೇ ಬರೆಯಿರಿ.",
+    "monthlyTitle": "ಮಾಸಿಕ ಕ್ರಿಯೇಟರ್ ಅಂಕಿಅಂಶಗಳು",
+    "platform": "ವೇದಿಕೆ",
+    "followers": "ಫಾಲೋವರ್ಸ್ / ಚಂದಾದಾರರು",
+    "views": "ಒಟ್ಟು ವೀಕ್ಷಣೆಗಳು",
+    "posts": "ಪ್ರಕಟಿಸಿದ ಪೋಸ್ಟ್‌ಗಳು",
+    "bestPost": "ಅತ್ಯುತ್ತಮ ಪೋಸ್ಟ್ ಮತ್ತು ಕಾರಣ",
+    "whatWorked": "ಏನು ಚೆನ್ನಾಗಿ ಕೆಲಸ ಮಾಡಿತು",
+    "toImprove": "ಏನು ಸುಧಾರಿಸಬೇಕು",
+    "links": "ಲಿಂಕ್‌ಗಳು",
+    "saveMonthly": "ಮಾಸಿಕ ಅಪ್‌ಡೇಟ್ ಉಳಿಸಿ",
+    "ideasTitle": "ಐಡಿಯಾ ಬೋರ್ಡ್",
+    "ideaPlaceholder": "ಹೊಸ ವಿಡಿಯೋ / ರೀಲ್ ಐಡಿಯಾ",
+    "addIdea": "ಐಡಿಯಾ ಸೇರಿಸಿ",
+    "status": {
+      "idea": "ಐಡಿಯಾ",
+      "shot": "ಶೂಟ್ ಆಗಿದೆ",
+      "editing": "ಎಡಿಟಿಂಗ್",
+      "posted": "ಪೋಸ್ಟ್ ಆಗಿದೆ"
+    }
+  },
+  "injury": {
+    "title": "ಗಾಯದ ದಾಖಲೆ",
+    "bodyPart": "ದೇಹದ ಭಾಗ",
+    "severity": "ತೀವ್ರತೆ (1-5)",
+    "cause": "ಕಾರಣ",
+    "recoveryNotes": "ಚೇತರಿಕೆ ಟಿಪ್ಪಣಿಗಳು",
+    "doctorVisit": "ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಲಾಗಿದೆ",
+    "save": "ಗಾಯ ಸೇರಿಸಿ",
+    "status": {
+      "recovering": "ಚೇತರಿಸಿಕೊಳ್ಳುತ್ತಿದೆ",
+      "healed": "ಗುಣವಾಗಿದೆ",
+      "chronic": "ದೀರ್ಘಕಾಲಿಕ"
+    }
+  },
+  "combat": {
+    "sparringTitle": "ಸ್ಪಾರಿಂಗ್ ಲಾಗ್",
+    "partnerOrGym": "ಪಾಲುದಾರ / ಜಿಮ್",
+    "rounds": "ಸುತ್ತುಗಳು",
+    "sparringType": "ಪ್ರಕಾರ (ಲೈಟ್ / ಹಾರ್ಡ್ / ಡ್ರಿಲ್)",
+    "wentWell": "ಏನು ಚೆನ್ನಾಗಿತ್ತು",
+    "toFix": "ಏನು ಸುಧಾರಿಸಬೇಕು",
+    "saveSparring": "ಸ್ಪಾರಿಂಗ್ ಉಳಿಸಿ",
+    "weightCutTitle": "ವೇಟ್-ಕಟ್ ಪ್ಲಾನರ್ (18+)",
+    "weightCutDisabled": "18 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ ವಯಸ್ಸಿನವರಿಗೆ ವೇಟ್-ಕಟ್ ಪ್ಲಾನರ್ ಆಫ್ ಆಗಿರುತ್ತದೆ.",
+    "weightCutSafety": "ಸುರಕ್ಷತಾ ಸೂಚನೆ: ಎಂದಿಗೂ ನಿರ್ಜಲೀಕರಣ ಅಥವಾ ಅಪಾಯಕಾರಿ ಕಟಿಂಗ್ ಮಾಡಬೇಡಿ.",
+    "currentWeight": "ಪ್ರಸ್ತುತ ತೂಕ (ಕೆ.ಜಿ)",
+    "targetClass": "ಗುರಿ ತೂಕ ವಿಭಾಗ",
+    "fightDate": "ಫೈಟ್ ದಿನಾಂಕ",
+    "savePlan": "ಯೋಜನೆ ಉಳಿಸಿ",
+    "weeklyTarget": "{{diff}} ಕೆ.ಜಿ, {{weeks}} ವಾರಗಳಲ್ಲಿ ({{perWeek}} ಕೆ.ಜಿ / ವಾರ)",
+    "fightsTitle": "ಫೈಟ್ ರೆಕಾರ್ಡ್",
+    "recordSummary": "ದಾಖಲೆ: {{wins}} ಜಯ - {{losses}} ಸೋಲು - {{draws}} ಡ್ರಾ",
+    "opponent": "ಎದುರಾಳಿ",
+    "event": "ಕಾರ್ಯಕ್ರಮ",
+    "result": "ಫಲಿತಾಂಶ",
+    "method": "ವಿಧಾನ",
+    "round": "ಸುತ್ತು",
+    "saveFight": "ಫೈಟ್ ಉಳಿಸಿ",
+    "classes": {
+      "flyweight": "ಫ್ಲೈವೇಟ್ (56.7 ಕೆ.ಜಿ)",
+      "bantamweight": "ಬ್ಯಾಂಟಮ್‌ವೇಟ್ (61.2 ಕೆ.ಜಿ)",
+      "featherweight": "ಫೆದರ್‌ವೇಟ್ (65.8 ಕೆ.ಜಿ)",
+      "lightweight": "ಲೈಟ್‌ವೇಟ್ (70.3 ಕೆ.ಜಿ)"
+    },
+    "results": {
+      "win": "ಜಯ",
+      "loss": "ಸೋಲು",
+      "draw": "ಡ್ರಾ",
+      "nc": "ನೋ ಕಾಂಟೆಸ್ಟ್"
+    }
+  },
   "recap": {
     "title": "ಮಾಸಿಕ ರೀಕ್ಯಾಪ್",
     "ready": "ನಿಮ್ಮ ಮಾಸಿಕ ರೀಕ್ಯಾಪ್ ಸಿದ್ಧವಾಗಿದೆ",

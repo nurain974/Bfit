@@ -315,6 +315,96 @@
     "afterLabel": "बाद में",
     "sliderLabel": "तुलना करने के लिए स्लाइडर खींचें"
   },
+  "journey": {
+    "title": "सफ़र",
+    "milestonesTitle": "माइलस्टोन और रोडमैप",
+    "milestonePlaceholder": "जैसे पहली 5 किमी दौड़, 100 किग्रा स्क्वाट",
+    "addMilestone": "माइलस्टोन जोड़ें",
+    "journalTitle": "जर्नल",
+    "journalTitleLabel": "शीर्षक",
+    "journalBodyLabel": "नोट्स",
+    "journalTagsLabel": "टैग (कॉमा से अलग करें)",
+    "addJournal": "एंट्री जोड़ें",
+    "checkupsTitle": "हेल्थ चेकअप रिकॉर्ड",
+    "checkupTitleLabel": "चेकअप / डॉक्टर",
+    "checkupCostLabel": "खर्च (₹)",
+    "addCheckup": "चेकअप जोड़ें",
+    "empty": "अभी कोई एंट्री नहीं है।"
+  },
+  "content": {
+    "title": "कंटेंट जर्नी (मैन्युअल)",
+    "subtitle": "कोई API कनेक्शन नहीं — अपने मासिक क्रिएटर आँकड़े और पोस्ट आइडिया खुद लिखें।",
+    "monthlyTitle": "मासिक क्रिएटर आँकड़े",
+    "platform": "प्लेटफ़ॉर्म",
+    "followers": "फ़ॉलोअर्स / सब्सक्राइबर्स",
+    "views": "कुल व्यूज़",
+    "posts": "प्रकाशित पोस्ट",
+    "bestPost": "सबसे अच्छी पोस्ट और कारण",
+    "whatWorked": "क्या अच्छा काम किया",
+    "toImprove": "क्या सुधारना है",
+    "links": "लिंक",
+    "saveMonthly": "मासिक अपडेट सेव करें",
+    "ideasTitle": "आइडिया बोर्ड",
+    "ideaPlaceholder": "नया वीडियो / रील आइडिया",
+    "addIdea": "आइडिया जोड़ें",
+    "status": {
+      "idea": "आइडिया",
+      "shot": "शूट हो गया",
+      "editing": "एडिटिंग",
+      "posted": "पोस्ट हो गया"
+    }
+  },
+  "injury": {
+    "title": "चोट लॉग",
+    "bodyPart": "शरीर का हिस्सा",
+    "severity": "गंभीरता (1-5)",
+    "cause": "कारण",
+    "recoveryNotes": "रिकवरी नोट्स",
+    "doctorVisit": "डॉक्टर को दिखाया",
+    "save": "चोट जोड़ें",
+    "status": {
+      "recovering": "ठीक हो रहा है",
+      "healed": "ठीक हो गया",
+      "chronic": "लंबे समय से"
+    }
+  },
+  "combat": {
+    "sparringTitle": "स्पारिंग लॉग",
+    "partnerOrGym": "पार्टनर / जिम",
+    "rounds": "राउंड",
+    "sparringType": "प्रकार (लाइट / हार्ड / ड्रिल)",
+    "wentWell": "क्या अच्छा रहा",
+    "toFix": "क्या सुधारना है",
+    "saveSparring": "स्पारिंग सेव करें",
+    "weightCutTitle": "वेट-कट प्लानर (18+)",
+    "weightCutDisabled": "18 वर्ष से कम उम्र के उपयोगकर्ताओं के लिए वेट-कट प्लानर बंद है।",
+    "weightCutSafety": "सुरक्षा नोट: कभी भी डिहाइड्रेशन या ख़तरनाक कटिंग न करें। केवल धीरे-धीरे और सुरक्षित बदलाव करें।",
+    "currentWeight": "वर्तमान वज़न (किग्रा)",
+    "targetClass": "लक्ष्य वेट क्लास",
+    "fightDate": "फ़ाइट की तारीख़",
+    "savePlan": "प्लान सेव करें",
+    "weeklyTarget": "{{diff}} किग्रा, {{weeks}} हफ़्तों में ({{perWeek}} किग्रा / हफ़्ता)",
+    "fightsTitle": "फ़ाइट रिकॉर्ड",
+    "recordSummary": "रिकॉर्ड: {{wins}} जीत - {{losses}} हार - {{draws}} ड्रॉ",
+    "opponent": "विरोधी",
+    "event": "इवेंट",
+    "result": "परिणाम",
+    "method": "तरीका",
+    "round": "राउंड",
+    "saveFight": "फ़ाइट सेव करें",
+    "classes": {
+      "flyweight": "फ़्लाईवेट (56.7 किग्रा)",
+      "bantamweight": "बैंटमवेट (61.2 किग्रा)",
+      "featherweight": "फ़ेदरवेट (65.8 किग्रा)",
+      "lightweight": "लाइटवेट (70.3 किग्रा)"
+    },
+    "results": {
+      "win": "जीत",
+      "loss": "हार",
+      "draw": "ड्रॉ",
+      "nc": "नो कॉन्टेस्ट"
+    }
+  },
   "recap": {
     "title": "मासिक रीकैप",
     "ready": "आपका मासिक रीकैप तैयार है",

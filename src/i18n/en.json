@@ -315,6 +315,96 @@
     "afterLabel": "After",
     "sliderLabel": "Drag to compare before and after"
   },
+  "journey": {
+    "title": "Journey",
+    "milestonesTitle": "Milestones & roadmap",
+    "milestonePlaceholder": "e.g. First 5 km run, 100 kg squat",
+    "addMilestone": "Add milestone",
+    "journalTitle": "Journal",
+    "journalTitleLabel": "Title",
+    "journalBodyLabel": "Notes",
+    "journalTagsLabel": "Tags (comma separated)",
+    "addJournal": "Add entry",
+    "checkupsTitle": "Health checkups",
+    "checkupTitleLabel": "Checkup / doctor",
+    "checkupCostLabel": "Cost (₹)",
+    "addCheckup": "Add checkup",
+    "empty": "No entries yet."
+  },
+  "content": {
+    "title": "Content Journey (manual)",
+    "subtitle": "No API connections — type your monthly creator stats and post ideas manually.",
+    "monthlyTitle": "Monthly creator numbers",
+    "platform": "Platform",
+    "followers": "Followers / subscribers",
+    "views": "Total views",
+    "posts": "Posts published",
+    "bestPost": "Best post and why",
+    "whatWorked": "What worked",
+    "toImprove": "What to improve",
+    "links": "Links",
+    "saveMonthly": "Save monthly update",
+    "ideasTitle": "Idea board",
+    "ideaPlaceholder": "New video / reel idea",
+    "addIdea": "Add idea",
+    "status": {
+      "idea": "Idea",
+      "shot": "Shot",
+      "editing": "Editing",
+      "posted": "Posted"
+    }
+  },
+  "injury": {
+    "title": "Injury log",
+    "bodyPart": "Body part",
+    "severity": "Severity (1-5)",
+    "cause": "Cause",
+    "recoveryNotes": "Recovery notes",
+    "doctorVisit": "Visited a doctor",
+    "save": "Add injury",
+    "status": {
+      "recovering": "Recovering",
+      "healed": "Healed",
+      "chronic": "Chronic"
+    }
+  },
+  "combat": {
+    "sparringTitle": "Sparring log",
+    "partnerOrGym": "Partner / gym",
+    "rounds": "Rounds",
+    "sparringType": "Type (light / hard / drill)",
+    "wentWell": "What went well",
+    "toFix": "What to fix",
+    "saveSparring": "Save sparring",
+    "weightCutTitle": "Weight-cut planner (18+)",
+    "weightCutDisabled": "Weight-cut planner is disabled for users under 18.",
+    "weightCutSafety": "Safety note: never use dehydration or extreme cuts. Aim for gradual, doctor-safe changes.",
+    "currentWeight": "Current weight (kg)",
+    "targetClass": "Target weight class",
+    "fightDate": "Fight date",
+    "savePlan": "Save plan",
+    "weeklyTarget": "{{diff}} kg over {{weeks}} weeks ({{perWeek}} kg / week)",
+    "fightsTitle": "Fight record",
+    "recordSummary": "Record: {{wins}}W - {{losses}}L - {{draws}}D",
+    "opponent": "Opponent",
+    "event": "Event",
+    "result": "Result",
+    "method": "Method",
+    "round": "Round",
+    "saveFight": "Save fight",
+    "classes": {
+      "flyweight": "Flyweight (56.7 kg)",
+      "bantamweight": "Bantamweight (61.2 kg)",
+      "featherweight": "Featherweight (65.8 kg)",
+      "lightweight": "Lightweight (70.3 kg)"
+    },
+    "results": {
+      "win": "Win",
+      "loss": "Loss",
+      "draw": "Draw",
+      "nc": "No contest"
+    }
+  },
   "recap": {
     "title": "Monthly Recap",
     "ready": "Your monthly recap is ready",
