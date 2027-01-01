@@ -418,7 +418,28 @@
     "cancelAnytime": "Cancel any time",
     "setupMandate": "Set up UPI mandate",
     "nextCharge": "Next charge",
-    "trialEnding": "Your free trial ends in {{days}} days."
+    "trialEnding": "Your free trial ends in {{days}} days.",
+    "currentPlan": "Current plan",
+    "statusLabel": "Status",
+    "gstBreakdown": "₹{{base}} + {{pct}}% GST (₹{{gst}}) = ₹{{total}} / month",
+    "mandateExplain": "You will authorise a ₹1-type UPI AutoPay mandate at sign-up. Your first monthly charge happens only after the 30-day free trial unless you cancel earlier.",
+    "parentPaysNote": "Under-18 account: a parent or guardian must set up the UPI mandate and receive billing messages.",
+    "expiredNote": "Your plan has expired — your account is read-only. Your data is never deleted and export is always available.",
+    "studentVerifyTitle": "Optional student verification",
+    "studentVerifyDesc": "Upload your student ID to a private bucket to earn a Verified student badge. (Student plan is ₹99 + GST for students under 20.)",
+    "verifiedBadge": "Verified student",
+    "uploadId": "Upload student ID",
+    "idUploaded": "Student ID uploaded for private review.",
+    "invoicesTitle": "Payment history & invoices",
+    "noPayments": "No payments yet.",
+    "openBilling": "Manage billing & subscription",
+    "statuses": {
+      "trialing": "Free trial",
+      "active": "Active",
+      "past_due": "Past due (7-day grace period)",
+      "canceled": "Canceled",
+      "expired": "Expired (read-only)"
+    }
   },
   "notifications": {
     "daily": "Time to log your day. It takes only 2 minutes.",

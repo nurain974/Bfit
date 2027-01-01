@@ -7,6 +7,9 @@
 - `migrations/004_phase5_nutrition_expenses.sql` — Creates `nutrition_targets`, `meals` (with carbs & scanner barcode support), `monthly_budgets`, and `expenses` with strict RLS.
 - `migrations/005_phase6_photos.sql` — Creates `photos` table and private `progress-photos` Storage bucket (5 MB limit, folder-scoped RLS).
 - `migrations/006_phase7_journey_modules.sql` — Creates Journey tables (`milestones`, `journal`, `health_checkups`) and optional module tables (`content_monthly`, `content_ideas`, `injury_logs`, `sparring_logs`, `weight_cut_plans` with minor block trigger, `fights`), all with strict RLS.
+- `migrations/007_phase8_subscriptions.sql` — Creates `subscriptions`, `payments`, `has_write_access()`, and private `student-ids` Storage bucket with strict RLS.
+- `functions/create-subscription/index.ts` — Server-side Razorpay test-mode subscription creator (30-day trial, computes student eligibility from DOB).
+- `functions/razorpay-webhook/index.ts` — HMAC-SHA256 webhook signature verification, payment GST breakdown, and 7-day grace period handling.
 - `tests/rls_isolation_test.sql` — Transaction-safe test proving one user cannot read or update another user's rows.
 - `functions/delete-account/index.ts` — Edge Function to safely delete the authenticated user and cascade-delete all their data.
 

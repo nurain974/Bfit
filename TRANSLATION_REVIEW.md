@@ -51,6 +51,10 @@ All translations in `src/i18n/en.json`, `src/i18n/hi.json`, and `src/i18n/kn.jso
 
 - [ ] `journey.*`, `content.*`, `injury.*`, `combat.*`
 
+## New strings added in Phase 8 (draft — needs native review)
+
+- [ ] `billing.gstBreakdown`, `billing.mandateExplain`, `billing.parentPaysNote`, `billing.expiredNote`, `billing.studentVerifyTitle`, `billing.studentVerifyDesc`, `billing.statuses.*`
+
 ## Automated key check
 
 Run `npm run check:i18n` locally (also runs automatically in GitHub Actions on every push) to make sure all three files parse cleanly and contain the exact same keys.

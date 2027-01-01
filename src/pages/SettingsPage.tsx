@@ -173,7 +173,7 @@ export function SettingsPage({
           </div>
         </article>
 
-        <article className="card">
+        <article className="card form-stack">
           <h2 className="card-title">{t('billing.title')}</h2>
           <ul className="simple-list">
             <li>{t('billing.trial')}</li>
@@ -181,6 +181,11 @@ export function SettingsPage({
             <li>{t('billing.student')}</li>
             <li>{t('billing.cancelAnytime')}</li>
           </ul>
+          <div>
+            <Link to="/billing" className="button button--primary">
+              {t('billing.openBilling')}
+            </Link>
+          </div>
         </article>
 
         <article className="card card--warning">

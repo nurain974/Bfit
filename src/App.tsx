@@ -4,6 +4,7 @@ import { useAuth } from './hooks/useAuth';
 import { useModules } from './hooks/useModules';
 import { useTheme } from './hooks/useTheme';
 import { AuthPage } from './pages/AuthPage';
+import { BillingPage } from './pages/BillingPage';
 import { DailyLogPage } from './pages/DailyLogPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ExpensesPage } from './pages/ExpensesPage';
@@ -113,6 +114,16 @@ export function App() {
         <Route
           path="/expenses"
           element={<ExpensesPage userId={userId} authConfigured={auth.isConfigured} />}
+        />
+        <Route
+          path="/billing"
+          element={
+            <BillingPage
+              userId={userId}
+              authConfigured={auth.isConfigured}
+              profile={auth.profile}
+            />
+          }
         />
         <Route path="/recap" element={<SectionPlaceholderPage titleKey="nav.recap" />} />
         <Route
