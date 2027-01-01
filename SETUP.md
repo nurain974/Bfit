@@ -1,56 +1,71 @@
-# Bfit Setup & Platform Guide (Vercel + GitHub Sync)
+# Bfit Launch & Setup Guide (All 10 Phases Complete)
 
-This repository is set up so that **any change** you make — locally, directly on GitHub, or from another AI app-builder website connected to GitHub — is automatically checked by GitHub Actions and deployed by Vercel.
+This repository is a complete, multi-user **Fitness Journey Tracker** (React + Vite + TypeScript + Supabase + Recharts + Web Push PWA + Razorpay subscriptions) ready to deploy live for everyone on Vercel + Supabase.
 
-## 1. Connect GitHub to Vercel (one-time, ~2 minutes)
+## 1. Create Supabase Project & Run Migrations (in order)
 
-1. Go to https://vercel.com and sign in with your GitHub account (`nurain974`).
-2. Click **Add New... → Project**.
-3. Select the **`nurain974/Bfit`** repository and click **Import**.
-4. Vercel will automatically read [`vercel.json`](./vercel.json):
-   - Framework Preset: `Vite`
-   - Install Command: `npm install`
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-5. Click **Deploy**.
+Create a free project at https://supabase.com, open **SQL Editor**, and run these 8 files in order:
+1. `supabase/migrations/001_phase2_profiles_and_auth.sql`
+2. `supabase/migrations/002_phase3_daily_logs.sql`
+3. `supabase/migrations/003_phase4_training.sql`
+4. `supabase/migrations/004_phase5_nutrition_expenses.sql`
+5. `supabase/migrations/005_phase6_photos.sql`
+6. `supabase/migrations/006_phase7_journey_modules.sql`
+7. `supabase/migrations/007_phase8_subscriptions.sql`
+8. `supabase/migrations/008_phase9_push_and_recaps.sql`
 
-After this one-time import:
-- Every push to **`main`** automatically updates your live site.
-- Every pull request or branch gets its own **preview URL** so you can test changes safely before merging.
+Verify RLS isolation with `supabase/tests/rls_isolation_test.sql`.
 
-> **Environment variables (for later phases):** When you add Supabase (Phase 2), Razorpay (Phase 8), or Web Push (Phase 9), copy the keys from `.env.example` into **Vercel → Project Settings → Environment Variables**. Never commit `.env.local` or secret keys to GitHub.
+## 2. Generate Web Push VAPID Keys (Phase 9)
 
-## 2. Working from other websites & tools
+```bash
+npx web-push generate-vapid-keys
+```
+- Put the **Public Key** in `VITE_VAPID_PUBLIC_KEY` (frontend / Vercel).
+- Keep the **Private Key** strictly on the server (Supabase Edge Function secrets).
 
-Because GitHub is the single source of truth:
-- **Editing on GitHub web:** Every commit to `main` triggers GitHub Actions CI (`.github/workflows/ci.yml`) and Vercel deploy.
-- **Using AI app builders (Lovable, Bolt, v0, Replit, Cursor, etc.):** Connect the tool to `nurain974/Bfit` (or push its commits to a branch and open a PR). CI automatically checks:
-  1. `src/i18n/en.json`, `hi.json`, `kn.json` are valid JSON with matching keys
-  2. TypeScript compiles cleanly (`npm run typecheck`)
-  3. Production Vite build succeeds (`npm run build`)
-- **Working locally:** Run `git pull origin main` before starting so you always have the latest changes made on GitHub or other platforms.
+## 3. Deploy Edge Functions & Razorpay Test Mode (Phases 2 & 8)
 
-## 3. Local commands
+```bash
+supabase functions deploy delete-account
+supabase functions deploy create-subscription
+supabase functions deploy razorpay-webhook
+```
+
+Set these **server-only** secrets in Supabase Dashboard → **Edge Functions → Secrets**:
+- `RAZORPAY_KEY_ID` (test mode key)
+- `RAZORPAY_KEY_SECRET` (test mode secret)
+- `RAZORPAY_WEBHOOK_SECRET`
+- `RAZORPAY_PLAN_STANDARD_ID` (₹199/month + GST plan)
+- `RAZORPAY_PLAN_STUDENT_ID` (₹99/month + GST plan)
+- `GST_RATE` (default `0.18` — confirm exact rate with a CA)
+
+## 4. Connect GitHub to Vercel (Live public URL for everyone)
+
+1. Open https://vercel.com/noor-6ad7/~/settings/git-integrations and connect **GitHub** (`nurain974/Bfit`).
+2. Import **`nurain974/Bfit`** (Vercel reads `vercel.json` automatically).
+3. Add these **Environment Variables** in Vercel → **Project Settings → Environment Variables**:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+   - `VITE_GST_RATE` (`0.18`)
+   - `VITE_VAPID_PUBLIC_KEY`
+4. Click **Deploy**. Every future push to `main` runs GitHub Actions CI (`.github/workflows/ci.yml`) and auto-deploys live!
+
+## 5. Before public paid launch checklist
+
+- [ ] Have native Hindi & Kannada speakers review the strings in `TRANSLATION_REVIEW.md`
+- [ ] Review Privacy Policy, Terms, Refund Policy & minor parental consent flow (`/legal`) with an Indian lawyer
+- [ ] Confirm GST registration, rate & invoice rules with a CA
+- [ ] Set up Indian DLT SMS registration (MSG91 / Twilio) before enabling live phone OTP
+- [ ] Switch Razorpay from test mode to live keys after business KYC
+
+## 6. Local commands
 
 ```bash
 npm install         # Install dependencies
-npm run dev         # Start local dev server (http://localhost:5173)
+npm run dev         # Start local dev server
 npm run check:i18n  # Verify en.json, hi.json, kn.json match
 npm run typecheck   # Run TypeScript checks
 npm run build       # Build production bundle into dist/
-npm run preview     # Preview the production build locally
+npm run preview     # Preview production build
 ```
-
-## 4. Folder layout
-
-- `src/components/` — Reusable UI components (`Layout`, `LanguageSwitcher`)
-- `src/pages/` — App screens (Dashboard, Settings, and Phase 1 placeholders)
-- `src/hooks/` — Custom React hooks (`useTheme`)
-- `src/i18n/` — `en.json`, `hi.json`, `kn.json`, and i18next config
-- `src/styles/` — Responsive CSS and light/dark theme tokens
-- `src/db/` — Reserved for local IndexedDB/Dexie offline storage (Phase 10)
-- `src/services/` — Reserved for Supabase, Razorpay & push services (Phases 2, 8, 9)
-- `src/utils/` — Reserved for date, Intl & calculation helpers
-- `supabase/` — Reserved for SQL migrations, RLS policies & Edge Functions (Phase 2+)
-- `scripts/` — Helper checks (`check-i18n.mjs`)
-- `.github/workflows/ci.yml` — Automated checks on every push and PR

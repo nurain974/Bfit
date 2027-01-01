@@ -9,6 +9,7 @@ import { DailyLogPage } from './pages/DailyLogPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ExpensesPage } from './pages/ExpensesPage';
 import { JourneyPage } from './pages/JourneyPage';
+import { LegalPage } from './pages/LegalPage';
 import { NutritionPage } from './pages/NutritionPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { ProgressPage } from './pages/ProgressPage';
@@ -135,6 +136,7 @@ export function App() {
             />
           }
         />
+        <Route path="/legal" element={<LegalPage />} />
         <Route
           path="/settings"
           element={

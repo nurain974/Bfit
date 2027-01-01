@@ -115,7 +115,12 @@ export function Layout({ children, resolvedTheme, onToggleTheme }: LayoutProps) 
         <main className="content">{children}</main>
 
         <footer className="safety-footer" role="note">
-          <p>{t('safety.notDoctor')}</p>
+          <p>
+            {t('safety.notDoctor')}{' '}
+            <NavLink to="/legal" style={{ textDecoration: 'underline' }}>
+              {t('legal.linkLabel')}
+            </NavLink>
+          </p>
         </footer>
       </div>
 

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Bell } from 'lucide-react';
+import { Bell, Download, Upload } from 'lucide-react';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import type { UserProfile } from '../hooks/useAuth';
 import type { EnabledModules, OptionalModuleKey } from '../hooks/useModules';
 import type { ThemePreference } from '../hooks/useTheme';
+import { exportAllUserData, importUserData } from '../services/dataExport';
 import {
   DEFAULT_NOTIFICATION_SETTINGS,
   enableWebPush,
@@ -67,6 +68,25 @@ export function SettingsPage({
   );
   const [pushMessage, setPushMessage] = useState<string | null>(null);
   const [pushError, setPushError] = useState<string | null>(null);
+  const [dataMessage, setDataMessage] = useState<string | null>(null);
+  const [dataError, setDataError] = useState<string | null>(null);
+
+  const handleExport = async () => {
+    setDataError(null);
+    setDataMessage(null);
+    const { error } = await exportAllUserData();
+    if (error) setDataError(error.message);
+    else setDataMessage(t('data.exported'));
+  };
+
+  const handleImport = async (file: File | null) => {
+    if (!file || !profile?.id) return;
+    setDataError(null);
+    setDataMessage(null);
+    const { importedCount, error } = await importUserData(profile.id, file);
+    if (error) setDataError(error.message);
+    else setDataMessage(t('data.imported', { count: importedCount }));
+  };
 
   useEffect(() => {
     if (!profile?.id || !authConfigured) return;
@@ -257,6 +277,35 @@ export function SettingsPage({
         </article>
 
         <article className="card form-stack">
+          <h2 className="card-title">{t('data.title')}</h2>
+          <p className="muted">{t('data.description')}</p>
+          <div className="button-row">
+            <button
+              type="button"
+              className="button button--secondary"
+              disabled={!profile?.id || !authConfigured}
+              onClick={handleExport}
+            >
+              <Download size={16} aria-hidden="true" />
+              <span>{t('data.exportButton')}</span>
+            </button>
+            <label className="button button--secondary" style={{ cursor: 'pointer' }}>
+              <Upload size={16} aria-hidden="true" />
+              <span>{t('data.importButton')}</span>
+              <input
+                type="file"
+                accept="application/json"
+                style={{ display: 'none' }}
+                disabled={!profile?.id || !authConfigured}
+                onChange={(e) => void handleImport(e.target.files?.[0] ?? null)}
+              />
+            </label>
+          </div>
+          {dataError && <p className="form-error">{dataError}</p>}
+          {dataMessage && <p className="form-success">{dataMessage}</p>}
+        </article>
+
+        <article className="card form-stack">
           <h2 className="card-title">{t('billing.title')}</h2>
           <ul className="simple-list">
             <li>{t('billing.trial')}</li>
@@ -264,9 +313,12 @@ export function SettingsPage({
             <li>{t('billing.student')}</li>
             <li>{t('billing.cancelAnytime')}</li>
           </ul>
-          <div>
+          <div className="button-row">
             <Link to="/billing" className="button button--primary">
               {t('billing.openBilling')}
+            </Link>
+            <Link to="/legal" className="button button--secondary">
+              {t('legal.linkLabel')}
             </Link>
           </div>
         </article>

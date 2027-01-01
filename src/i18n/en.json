@@ -436,6 +436,25 @@
     "content": "Monthly content update reminder",
     "billing": "Trial & billing reminders"
   },
+  "data": {
+    "title": "Data & backup",
+    "description": "Export all your records as JSON any time (even if your subscription expires) or restore daily logs from a previous backup.",
+    "exportButton": "Export all data (JSON)",
+    "exported": "Backup downloaded.",
+    "importButton": "Import daily logs (JSON)",
+    "imported": "Imported {{count}} daily log entries."
+  },
+  "legal": {
+    "title": "Privacy, Terms & Refund Policy",
+    "linkLabel": "Privacy • Terms • Refunds",
+    "draftNotice": "Draft template — review with a qualified Indian lawyer and CA before launching paid subscriptions or onboarding minors.",
+    "privacyTitle": "Privacy Policy (DPDP Act 2023)",
+    "privacyBody": "We collect only the fitness, routine, and profile data you choose to enter. Every user's rows are isolated with database Row Level Security (RLS). Progress photos and student IDs are stored in private buckets with expiring signed URLs. We never sell your personal data, and we do not show ads or behavioural tracking for minors. You can export or permanently delete your account and all data from Settings at any time.",
+    "termsTitle": "Terms of Service",
+    "termsBody": "Bfit is a personal fitness tracker and does not provide medical advice. Stop exercising and consult a doctor if you experience chest pain, fainting, dizziness, or head impacts. Users under 18 require verifiable parent/guardian consent and parent-managed billing.",
+    "refundTitle": "Refund & Cancellation Policy",
+    "refundBody": "Every new account receives a 30-day free trial. Plans are ₹199/month + GST (Standard) or ₹99/month + GST (Students under 20). You can cancel anytime before the next charge. After a failed payment there is a 7-day grace period; if expired, your account becomes read-only and your data is never deleted."
+  },
   "billing": {
     "title": "Billing",
     "trial": "First 30 days free",
