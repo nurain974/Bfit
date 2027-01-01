@@ -12,7 +12,7 @@ import { JourneyPage } from './pages/JourneyPage';
 import { NutritionPage } from './pages/NutritionPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { ProgressPage } from './pages/ProgressPage';
-import { SectionPlaceholderPage } from './pages/SectionPlaceholderPage';
+import { RecapPage } from './pages/RecapPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { TrainingPage } from './pages/TrainingPage';
 
@@ -125,7 +125,16 @@ export function App() {
             />
           }
         />
-        <Route path="/recap" element={<SectionPlaceholderPage titleKey="nav.recap" />} />
+        <Route
+          path="/recap"
+          element={
+            <RecapPage
+              userId={userId}
+              authConfigured={auth.isConfigured}
+              modules={modules}
+            />
+          }
+        />
         <Route
           path="/settings"
           element={

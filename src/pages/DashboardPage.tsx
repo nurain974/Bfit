@@ -14,6 +14,7 @@ import {
   SPLIT_TEMPLATES,
   type TrainingPlan,
 } from '../services/training';
+import { isRecapBannerWindow } from '../utils/recapMath';
 
 interface DashboardPageProps {
   modules: EnabledModules;
@@ -107,6 +108,16 @@ export function DashboardPage({
           <span>{t('dashboard.logToday')}</span>
         </Link>
       </div>
+
+      {/* Monthly Recap banner on the third-last day through month end */}
+      {isRecapBannerWindow() && (
+        <article className="card card--info page-header">
+          <strong>{t('recap.ready')}</strong>
+          <Link to="/recap" className="button button--primary">
+            {t('recap.generateNow')}
+          </Link>
+        </article>
+      )}
 
       {/* Top highlight row: streak & today's planned workout */}
       <div className="card-grid">

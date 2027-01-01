@@ -1,10 +1,20 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Bell } from 'lucide-react';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import type { UserProfile } from '../hooks/useAuth';
 import type { EnabledModules, OptionalModuleKey } from '../hooks/useModules';
 import type { ThemePreference } from '../hooks/useTheme';
+import {
+  DEFAULT_NOTIFICATION_SETTINGS,
+  enableWebPush,
+  fetchNotificationSettings,
+  isIosDevice,
+  isPushSupported,
+  saveNotificationSettings,
+  type NotificationSettings,
+} from '../services/notifications';
 
 interface SettingsPageProps {
   themePreference: ThemePreference;
@@ -52,6 +62,36 @@ export function SettingsPage({
   const { t } = useTranslation();
   const [accountError, setAccountError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [notifSettings, setNotifSettings] = useState<NotificationSettings>(
+    DEFAULT_NOTIFICATION_SETTINGS,
+  );
+  const [pushMessage, setPushMessage] = useState<string | null>(null);
+  const [pushError, setPushError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!profile?.id || !authConfigured) return;
+    void fetchNotificationSettings().then(setNotifSettings);
+  }, [profile?.id, authConfigured]);
+
+  const handleNotifToggle = async (key: keyof NotificationSettings) => {
+    const next = { ...notifSettings, [key]: !notifSettings[key] };
+    setNotifSettings(next);
+    if (profile?.id && authConfigured) {
+      await saveNotificationSettings(profile.id, next);
+    }
+  };
+
+  const handleEnablePush = async () => {
+    if (!profile?.id) return;
+    setPushError(null);
+    setPushMessage(null);
+    const { error } = await enableWebPush(profile.id);
+    if (error) setPushError(error.message);
+    else setPushMessage(t('notifSettings.enabled'));
+  };
+
+  const permissionBlocked =
+    isPushSupported() && Notification.permission === 'denied';
 
   const handleDelete = async () => {
     if (!window.confirm(t('auth.deleteConfirm'))) return;
@@ -170,6 +210,49 @@ export function SettingsPage({
                 </label>
               );
             })}
+          </div>
+        </article>
+
+        <article className="card form-stack">
+          <h2 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Bell size={18} aria-hidden="true" />
+            <span>{t('notifSettings.title')}</span>
+          </h2>
+          {isIosDevice() && <p className="muted">{t('notifSettings.iosHint')}</p>}
+          {permissionBlocked && <p className="form-error">{t('notifSettings.blocked')}</p>}
+          <div className="module-list">
+            {(
+              [
+                ['daily_reminder', 'notifSettings.daily'],
+                ['monthly_recap', 'notifSettings.recap'],
+                ...(modules.contentJourney
+                  ? [['content_reminder', 'notifSettings.content']]
+                  : []),
+                ['billing_reminders', 'notifSettings.billing'],
+              ] as [keyof NotificationSettings, string][]
+            ).map(([key, labelKey]) => (
+              <label key={key} className="module-row">
+                <span className="module-row__title">{t(labelKey)}</span>
+                <input
+                  type="checkbox"
+                  className="module-row__checkbox"
+                  checked={notifSettings[key]}
+                  onChange={() => void handleNotifToggle(key)}
+                />
+              </label>
+            ))}
+          </div>
+          {pushError && <p className="form-error">{pushError}</p>}
+          {pushMessage && <p className="form-success">{pushMessage}</p>}
+          <div>
+            <button
+              type="button"
+              className="button button--secondary"
+              disabled={!profile?.id || !authConfigured}
+              onClick={handleEnablePush}
+            >
+              {t('notifSettings.enableButton')}
+            </button>
           </div>
         </article>
 

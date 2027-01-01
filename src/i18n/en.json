@@ -408,7 +408,33 @@
   "recap": {
     "title": "Monthly Recap",
     "ready": "Your monthly recap is ready",
-    "generateNow": "Generate recap now"
+    "generateNow": "Generate recap now",
+    "downloadCard": "Download share card (PNG)",
+    "exportPdf": "Export as PDF",
+    "daysLogged": "Days logged",
+    "longestStreak": "Longest streak",
+    "trainingDays": "Training days",
+    "avgSleep": "Average sleep",
+    "weightChange": "Weight change",
+    "adherence": "Meal plan adherence",
+    "insightsTitle": "Automatic insights",
+    "focusTitle": "Focus points for next month",
+    "winsTitle": "Wins this month",
+    "fixesTitle": "Repeated fix-tomorrow themes",
+    "savedTitle": "Saved past recaps",
+    "empty": "No saved recaps yet. Generate your first recap above.",
+    "alreadySaved": "This month's recap is saved and stays locked as history."
+  },
+  "notifSettings": {
+    "title": "Push notifications",
+    "enableButton": "Enable push notifications",
+    "enabled": "Push notifications enabled on this device.",
+    "blocked": "Notifications are blocked in your browser settings. Enable them to receive reminders.",
+    "iosHint": "On iPhone, tap Share → Add to Home Screen first to enable push notifications.",
+    "daily": "Daily log reminder",
+    "recap": "Monthly recap (third-last day of month)",
+    "content": "Monthly content update reminder",
+    "billing": "Trial & billing reminders"
   },
   "billing": {
     "title": "Billing",
