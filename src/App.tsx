@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { useAuth } from './hooks/useAuth';
 import { useModules } from './hooks/useModules';
@@ -17,6 +18,14 @@ import { RecapPage } from './pages/RecapPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { TrainingPage } from './pages/TrainingPage';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0 });
+  }, [pathname]);
+  return null;
+}
+
 export function App() {
   const { preference, resolvedTheme, setPreference, toggleTheme } = useTheme();
   const { modules, toggleModule } = useModules();
@@ -29,6 +38,7 @@ export function App() {
       themePreference={preference}
       onToggleTheme={toggleTheme}
     >
+      <ScrollToTop />
       <Routes>
         <Route
           path="/"
