@@ -2,7 +2,6 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, ShieldCheck } from 'lucide-react';
-import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import {
   calculateAge,
   type ExperienceLevel,
@@ -141,7 +140,6 @@ export function OnboardingPage({
           <span className="pill">{t('app.subtitle')}</span>
           <h1 className="page-title">{t('onboarding.title')}</h1>
         </div>
-        <LanguageSwitcher compact />
       </div>
 
       {(!isConfigured || !isAuthenticated) && (

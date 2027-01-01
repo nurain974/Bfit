@@ -2,7 +2,6 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle } from 'lucide-react';
-import { LanguageSwitcher } from '../components/LanguageSwitcher';
 
 interface AuthPageProps {
   isConfigured: boolean;
@@ -141,7 +140,6 @@ export function AuthPage({
           <span className="pill">{t('app.subtitle')}</span>
           <h1 className="page-title">{emailMode === 'login' ? t('auth.login') : t('auth.signup')}</h1>
         </div>
-        <LanguageSwitcher compact />
       </div>
 
       {!isConfigured && (
